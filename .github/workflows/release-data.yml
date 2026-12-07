@@ -13,10 +13,12 @@ on:
           - hpo-v2026-06-23-r1
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
+    permissions:
+      contents: write # callee creates a draft release
     uses: phentrieve/phentrieve/.github/workflows/build-data-bundles.yml@278a6665bd99fcc631d0da62d16ca1a23fbee836
     with:
       release_tag: ${{ inputs.release_tag }}
